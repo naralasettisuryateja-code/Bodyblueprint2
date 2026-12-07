@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI & BMR - BodyBlueprint HealthHub</title>
+<meta name="description" content="Calculate your Body Mass Index, basal metabolic rate and daily calorie targets.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="">
+<div id="nav"></div>
+<header class="page-head wrap reveal"><span class="eyebrow">Body metrics</span><h1>BMI &amp; BMR Calculator</h1><p class="lead">Enter your details to see your body metrics.</p></header>
+<main class="wrap two-col">
+  <section class="card reveal">
+    <h2>Your details</h2>
+    <form id="bmiForm" novalidate>
+      <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" inputmode="decimal" min="50" max="250" placeholder="Enter height"></div>
+      <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" min="10" max="400" step="0.1" placeholder="Enter weight"></div>
+      <div class="row2">
+        <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="Enter age"></div>
+        <div class="field"><label for="sex">Biological sex</label><select id="sex" name="sex"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+      </div>
+      <button class="btn btn-block" type="submit" id="calcBtn">Calculate BMI and BMR</button>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+    </form>
+    <p class="fine">Your details are saved to your account and used for your hydration goal and wellness score.</p>
+  </section>
+
+  <section class="card result reveal">
+    <h2>Results</h2>
+    <div id="gauge" class="gauge"></div>
+    <div class="gauge-read"><b id="bmiVal">&mdash;</b><span class="chip" id="bmiInfo">Not calculated</span></div>
+    <div class="mini-stats three">
+      <div><small>BMR</small><b id="bmrVal">&mdash;</b><span>kcal / day</span></div>
+      <div><small>Healthy weight</small><b id="rangeVal">&mdash;</b><span>for your height</span></div>
+      <div><small>Water goal</small><b id="waterVal">&mdash;</b><span>30 ml per kg</span></div>
+    </div>
+  </section>
+
+  <section class="card span2 reveal">
+    <h2>Daily calorie guide</h2>
+    <p class="muted">Estimated from your BMR with a light-activity multiplier (&times;1.4).</p>
+    <div class="grid g3 cal" id="calGrid">
+      <div class="cal-card"><small>Cutting</small><b id="calCut">&mdash;</b><span>kcal / day &middot; &minus;500</span></div>
+      <div class="cal-card main"><small>Maintenance</small><b id="calMaint">&mdash;</b><span>kcal / day</span></div>
+      <div class="cal-card"><small>Bulking</small><b id="calBulk">&mdash;</b><span>kcal / day &middot; +300</span></div>
+    </div>
+  </section>
+
+  <section class="card span2 reveal">
+    <h2>WHO BMI categories (adults)</h2>
+    <div class="table-wrap"><table id="whoTable"><thead><tr><th>Category</th><th>BMI (kg/m&sup2;)</th></tr></thead><tbody>
+      <tr data-cat="under"><td><span class="dot" style="background:#3b82f6"></span>Underweight</td><td>Below 18.5</td></tr>
+      <tr data-cat="normal"><td><span class="dot" style="background:#22b07d"></span>Normal</td><td>18.5 to 24.9</td></tr>
+      <tr data-cat="over"><td><span class="dot" style="background:#e8a317"></span>Overweight</td><td>25.0 to 29.9</td></tr>
+      <tr data-cat="obese"><td><span class="dot" style="background:#dc4b4b"></span>Obese</td><td>30.0 and above</td></tr>
+    </tbody></table></div>
+    <p class="fine">BMI does not separate muscle from fat. Treat it as one indicator, not a diagnosis.</p>
+  </section>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/bmi.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water - BodyBlueprint HealthHub</title>
+<meta name="description" content="Track your daily water intake and reach your hydration goal.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="">
+<div id="nav"></div>
+<header class="page-head wrap reveal"><span class="eyebrow">Hydration</span><h1>Daily Water Intake Tracker</h1><p class="lead">Stay hydrated and reach your daily goal.</p></header>
+<main class="wrap two-col water">
+  <section class="card bottle-card reveal">
+    <div class="bottle-wrap">
+      <svg viewBox="0 0 200 284" class="bottle" aria-hidden="true">
+        <defs>
+          <clipPath id="glassClip"><path d="M40 14H160Q170 14 170 24V232Q170 270 132 270H68Q30 270 30 232V24Q30 14 40 14Z"/></clipPath>
+          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+        </defs>
+        <path class="glass-back" d="M40 14H160Q170 14 170 24V232Q170 270 132 270H68Q30 270 30 232V24Q30 14 40 14Z"/>
+        <g clip-path="url(#glassClip)">
+          <g class="water-level" id="waterLevel" style="transform:translateY(270px)">
+            <g class="wave w2"><path d="M0 10Q25 -2 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10V300H0Z" fill="#38bdf8" opacity=".45"/></g>
+            <g class="wave w1"><path d="M0 14Q25 2 50 14T100 14T150 14T200 14T250 14T300 14T350 14T400 14V300H0Z" fill="url(#waterGrad)"/></g>
+            <circle class="bub b1" cx="70" cy="120" r="4"/><circle class="bub b2" cx="120" cy="150" r="3"/><circle class="bub b3" cx="95" cy="100" r="5"/><circle class="bub b4" cx="140" cy="130" r="3"/>
+          </g>
+        </g>
+        <path class="glass-line" d="M40 14H160Q170 14 170 24V232Q170 270 132 270H68Q30 270 30 232V24Q30 14 40 14Z" fill="none"/>
+        <path class="glass-shine" d="M46 40V220" />
+      </svg>
+      <div class="bottle-read"><b id="pctText">0%</b><span id="waterText">0 L of 2.5 L</span></div>
+    </div>
+    <p class="muted center" id="remainText">&nbsp;</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>Today&rsquo;s water</h2>
+    <div class="quick-grid" id="quickAdd">
+      <button class="chip-btn" data-add="0.25" type="button"><b>+0.25</b><span>L &middot; small glass</span></button>
+      <button class="chip-btn" data-add="0.5" type="button"><b>+0.5</b><span>L &middot; bottle</span></button>
+      <button class="chip-btn" data-add="0.75" type="button"><b>+0.75</b><span>L &middot; large bottle</span></button>
+      <button class="chip-btn" data-add="1" type="button"><b>+1</b><span>L &middot; big refill</span></button>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="goal">Daily water goal (L)</label><input id="goal" type="number" step="0.1" min="0.5" max="10" placeholder="Goal in liters"></div>
+      <div class="field"><label for="consumed">Water consumed (L)</label><input id="consumed" type="number" step="0.05" min="0" max="20" placeholder="Consumed in liters"></div>
+    </div>
+    <p class="fine" id="goalHint"></p>
+    <div class="cta-row"><button class="btn btn-ghost" id="undoBtn" type="button" data-add="-0.25">Undo 0.25 L</button><button class="btn btn-ghost danger" id="resetWater" type="button">Reset today</button><button class="btn btn-ghost" id="resetGoal" type="button" hidden>Use suggested goal</button></div>
+  </section>
+
+  <section class="card span2 reveal">
+    <div class="card-title"><h2>Last 7 days</h2><span class="muted" id="weekAvg"></span></div>
+    <div id="weekChart" class="chart-host"></div>
+  </section>
+
+  <section class="card span2 reveal">
+    <h2>Hydration tips</h2>
+    <ul class="tip-list plain">
+      <li><span class="tip-ic water"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg></span><p>A good starting goal is about 30 ml per kg of body weight (70 kg is about 2.1 L).</p></li>
+      <li><span class="tip-ic water"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg></span><p>Drink a glass of water with every meal.</p></li>
+      <li><span class="tip-ic water"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg></span><p>Keep a bottle near you while studying or working.</p></li>
+      <li><span class="tip-ic water"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg></span><p>Drink more when it is hot or when you exercise.</p></li>
+    </ul>
+  </section>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/water.js"></script>
+</body>
+</html>

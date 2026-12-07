@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - BodyBlueprint HealthHub</title>
+<meta name="description" content="Your daily wellness score, hydration, sleep and trends at a glance.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="page-dash">
+<div id="nav"></div>
+
+<main class="wrap dash">
+  <header class="dash-head reveal">
+    <div><span class="eyebrow" id="dDate">&nbsp;</span><h1 id="dHello">&nbsp;</h1></div>
+    <div class="cta-row"><a class="btn btn-ghost" href="/sleep.html">Log sleep</a><a class="btn" href="/water.html">Log water</a></div>
+  </header>
+
+  <div class="dash-grid">
+    <section class="card score-card reveal">
+      <div class="card-title"><h2>Wellness score</h2><span class="chip" id="dStatus">&mdash;</span></div>
+      <div class="score-ring"><div id="dRing" class="ring"></div><div class="ring-center"><b id="dScore">&mdash;</b><small>out of 100</small></div></div>
+      <div class="subscores">
+        <div class="sub"><div class="sub-top"><span>BMI</span><b id="sBmi">&mdash;</b></div><div class="bar"><i id="bBmi" style="--c:var(--blue)"></i></div></div>
+        <div class="sub"><div class="sub-top"><span>Hydration</span><b id="sHyd">&mdash;</b></div><div class="bar"><i id="bHyd" style="--c:var(--sky)"></i></div></div>
+        <div class="sub"><div class="sub-top"><span>Sleep</span><b id="sSleep">&mdash;</b></div><div class="bar"><i id="bSleep" style="--c:var(--violet)"></i></div></div>
+      </div>
+      <div class="setup" id="dSetup" hidden></div>
+    </section>
+
+    <div class="mini-grid">
+      <section class="card mini reveal">
+        <div class="card-title"><h3>Hydration</h3><a class="link" href="/water.html">Details</a></div>
+        <div class="mini-ring"><div id="wRing" class="ring"></div><div class="ring-center"><b id="wPct">0%</b></div></div>
+        <p class="mini-val"><b id="wVal">&mdash;</b> <span class="muted" id="wGoal"></span></p>
+        <div class="quick"><button class="btn btn-sm btn-ghost" data-add="0.25" type="button">+0.25 L</button><button class="btn btn-sm" data-add="0.5" type="button">+0.5 L</button></div>
+      </section>
+      <section class="card mini reveal">
+        <div class="card-title"><h3>Sleep</h3><a class="link" href="/sleep.html">Details</a></div>
+        <p class="big"><span id="slHours">&mdash;</span><small> h</small></p>
+        <p class="muted" id="slSub">Not logged yet</p>
+        <div class="stars" id="slStars" aria-label="Sleep quality"></div>
+        <div class="bar thin"><i id="slBar" style="--c:var(--violet)"></i></div>
+        <small class="faint">Target: 7 to 9 hours</small>
+      </section>
+      <section class="card mini reveal">
+        <div class="card-title"><h3>BMI</h3><a class="link" href="/bmi.html">Details</a></div>
+        <p class="big"><span id="bmiNum">&mdash;</span></p>
+        <p><span class="chip" id="bmiCat">Not calculated</span></p>
+        <p class="muted small-p" id="bmiSub">&nbsp;</p>
+      </section>
+    </div>
+
+    <section class="card trend reveal">
+      <div class="card-title"><h2>Your trends</h2>
+        <div class="seg" id="metricSeg"><button class="on" data-m="score" type="button">Score</button><button data-m="hours" type="button">Sleep</button><button data-m="water" type="button">Water</button></div>
+      </div>
+      <div class="seg right" id="rangeSeg"><button class="on" data-d="7" type="button">7 days</button><button data-d="14" type="button">14 days</button><button data-d="30" type="button">30 days</button></div>
+      <div id="trendChart" class="chart-host"></div>
+    </section>
+
+    <section class="card insights reveal">
+      <div class="card-title"><h2>Insights</h2></div>
+      <ul class="insight-list" id="insightList"></ul>
+    </section>
+
+    <section class="card tips-card reveal">
+      <div class="card-title"><h2>Suggestions for today</h2></div>
+      <ul class="tip-list" id="tipList"></ul>
+    </section>
+  </div>
+  <p class="center"><button class="btn btn-ghost btn-sm" id="sampleBtn" type="button" hidden>Load 30 days of sample data</button></p>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "bodyblueprint",
+  "version": "1.0.0",
+  "description": "BodyBlueprint HealthHub - full-stack wellness tracker (BMI/BMR, hydration, sleep, daily wellness score)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+  }
+}

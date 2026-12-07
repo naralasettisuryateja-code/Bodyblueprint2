@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep - BodyBlueprint HealthHub</title>
+<meta name="description" content="Log your bedtime, wake-up time and sleep quality.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="">
+<div id="nav"></div>
+<header class="page-head wrap reveal"><span class="eyebrow">Rest & recovery</span><h1>Sleep Tracker</h1><p class="lead">Log how long and how well you slept.</p></header>
+<main class="wrap two-col sleep">
+  <section class="card reveal">
+    <h2>Last night&rsquo;s sleep</h2>
+    <form id="sleepForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="bed">Bedtime</label><input id="bed" name="bed" type="time"></div>
+        <div class="field"><label for="wake">Wake-up time</label><input id="wake" name="wake" type="time"></div>
+      </div>
+      <div class="duration"><small>Total sleep duration</small><b id="duration">&mdash;</b><span id="durHint">Fill in bedtime and wake-up time</span></div>
+      <label class="lbl">Sleep quality</label>
+      <div class="rate" id="rate" role="radiogroup" aria-label="Sleep quality">
+        <button type="button" role="radio" data-q="1" aria-label="Very poor"><span>&#128555;</span><small>Very poor</small></button>
+        <button type="button" role="radio" data-q="2" aria-label="Poor"><span>&#128533;</span><small>Poor</small></button>
+        <button type="button" role="radio" data-q="3" aria-label="Average"><span>&#128528;</span><small>Average</small></button>
+        <button type="button" role="radio" data-q="4" aria-label="Good"><span>&#128578;</span><small>Good</small></button>
+        <button type="button" role="radio" data-q="5" aria-label="Excellent"><span>&#129321;</span><small>Excellent</small></button>
+      </div>
+      <button class="btn btn-block" type="submit" id="saveSleep">Save sleep log</button>
+      <p class="form-msg" id="sleepMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card reveal">
+    <h2>This week</h2>
+    <div class="mini-stats three">
+      <div><small>Average</small><b id="avgSleep">&mdash;</b><span>hours / night</span></div>
+      <div><small>In target</small><b id="targetDays">&mdash;</b><span>nights of 7&ndash;9 h</span></div>
+      <div><small>Sleep score</small><b id="sleepScore">&mdash;</b><span>today</span></div>
+    </div>
+    <ul class="tip-list plain tight">
+      <li><span class="tip-ic sleep"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/></svg></span><p>Most adults need 7 to 9 hours of sleep.</p></li>
+      <li><span class="tip-ic sleep"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/></svg></span><p>Keep the same bedtime and wake-up time every day.</p></li>
+      <li><span class="tip-ic sleep"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/></svg></span><p>Avoid screens for an hour before bed.</p></li>
+      <li><span class="tip-ic sleep"><svg class='ic' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/></svg></span><p>Keep your room dark, quiet and cool.</p></li>
+    </ul>
+  </section>
+
+  <section class="card span2 reveal">
+    <div class="card-title"><h2>Last 7 nights</h2><span class="muted">Bars in the shaded band hit the 7 to 9 hour target</span></div>
+    <div id="weekChart" class="chart-host"></div>
+  </section>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/sleep.js"></script>
+</body>
+</html>

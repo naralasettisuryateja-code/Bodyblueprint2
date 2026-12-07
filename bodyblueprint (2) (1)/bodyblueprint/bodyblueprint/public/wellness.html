@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellness - BodyBlueprint HealthHub</title>
+<meta name="description" content="Your BMI, hydration and sleep combined into one daily wellness score.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="">
+<div id="nav"></div>
+<header class="page-head wrap reveal"><span class="eyebrow">Daily score</span><h1>Daily Wellness Score</h1><p class="lead">Your BMI, hydration and sleep combined into one score.</p></header>
+<main class="wrap two-col well">
+  <section class="card score-card reveal">
+    <div class="card-title"><h2>Today&rsquo;s score</h2><span class="chip" id="statusVal">Not available</span></div>
+    <div class="score-ring big"><div id="scoreRing" class="ring"></div><div class="ring-center"><b id="scoreVal">&mdash;</b><small>out of 100</small></div></div>
+    <p class="form-msg warn" id="missingMsg"></p>
+    <p class="fine center">Score weights: BMI 30%, hydration 35%, sleep 35%.</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>Score breakdown</h2>
+    <div class="breakdown">
+      <div class="bd"><div class="bd-top"><span><i class="sw" style="background:var(--blue)"></i>BMI score</span><b id="bmiScoreVal">&mdash;</b></div><div class="bar"><i id="bBmi" style="--c:var(--blue)"></i></div><small>30% of total</small></div>
+      <div class="bd"><div class="bd-top"><span><i class="sw" style="background:var(--sky)"></i>Hydration score</span><b id="hydVal">&mdash;</b></div><div class="bar"><i id="bHyd" style="--c:var(--sky)"></i></div><small>35% of total</small></div>
+      <div class="bd"><div class="bd-top"><span><i class="sw" style="background:var(--violet)"></i>Sleep score</span><b id="sleepVal">&mdash;</b></div><div class="bar"><i id="bSleep" style="--c:var(--violet)"></i></div><small>35% of total</small></div>
+    </div>
+  </section>
+
+  <section class="card span2 reveal">
+    <h2>Personalized health suggestions</h2>
+    <ul class="tip-list" id="tipsList"></ul>
+  </section>
+
+  <section class="card span2 reveal">
+    <div class="card-title"><h2>Health history</h2><div class="seg" id="rangeSeg"><button class="on" data-d="7" type="button">7 days</button><button data-d="30" type="button">30 days</button></div></div>
+    <div id="scoreChart" class="chart-host"></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Sleep</th><th>Water</th><th>Weight</th><th>Score</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+    <div class="cta-row mt">
+      <a class="btn btn-ghost" href="/api/export.csv" download><svg class='ic' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' x2='12' y1='15' y2='3'/></svg> Export CSV</a>
+      <button class="btn btn-ghost" id="sampleBtn" type="button"><svg class='ic' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z'/></svg> Load 30-day sample data</button>
+      <button class="btn btn-ghost danger" id="clearBtn" type="button"><svg class='ic' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6h18'/><path d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/><path d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/></svg> Reset all data</button>
+    </div>
+  </section>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/wellness.js"></script>
+</body>
+</html>

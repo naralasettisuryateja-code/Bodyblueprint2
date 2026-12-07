@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - BodyBlueprint HealthHub</title>
+<meta name="description" content="What BodyBlueprint is, how to use it and how it is built.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body class="">
+<div id="nav"></div>
+<header class="page-head wrap reveal"><span class="eyebrow">About</span><h1>About BodyBlueprint</h1><p class="lead">One place for your body metrics, hydration and sleep.</p></header>
+<main class="wrap two-col about">
+  <section class="card reveal"><h2>What is BodyBlueprint?</h2><p>BodyBlueprint puts your body metrics, hydration and sleep in one place, so you can see how they affect each other and get simple daily guidance.</p></section>
+  <section class="card reveal"><h2>How to use it</h2><ol class="steps-list">
+    <li>Enter your height, weight, age and sex on the BMI &amp; BMR page.</li>
+    <li>Set a daily water goal and add what you drink on the Water page.</li>
+    <li>Log your bedtime, wake-up time and sleep quality on the Sleep page.</li>
+    <li>Check your score and suggestions on the Wellness page.</li></ol></section>
+  <section class="card span2 reveal"><h2>What the numbers mean</h2>
+    <div class="grid g3 defs">
+      <div><span class="f-ic b sm"></span><h3>BMI</h3><p>Compares your weight to your height.</p></div>
+      <div><span class="f-ic s sm"></span><h3>BMR</h3><p>The energy your body uses at rest each day (Mifflin-St Jeor equation).</p></div>
+      <div><span class="f-ic t sm"></span><h3>Wellness Score</h3><p>Combines BMI (30%), hydration (35%) and sleep (35%) into one score out of 100.</p></div>
+    </div></section>
+  <section class="card span2 reveal"><h2>Quick answers</h2>
+    <details><summary>Is BMI a perfect measure of health?</summary><p>No. It does not separate muscle from fat, so athletes and older adults may get misleading results. Treat it as one indicator.</p></details>
+    <details><summary>Why is my water goal based on weight?</summary><p>Larger bodies generally need more fluid. Climate, activity and health also matter, so adjust the goal to suit you.</p></details>
+    <details><summary>Does less sleep affect my wellness score?</summary><p>Yes. Sleep makes up 35% of the score, and regularly sleeping under 7 hours lowers it.</p></details>
+  </section>
+  <section class="card span2 reveal"><h2>Under the hood</h2>
+    <div class="grid g4 stack">
+      <div class="stack-item"><span class="tip-ic"><svg class='ic' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18M9 21V9'/></svg></span><h3>Frontend</h3><p>Vanilla JavaScript modules, hand-built SVG charts, responsive dark and light themes.</p></div>
+      <div class="stack-item"><span class="tip-ic"><svg class='ic' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='8' x='2' y='2' rx='2'/><rect width='20' height='8' x='2' y='14' rx='2'/><path d='M6 6h.01M6 18h.01'/></svg></span><h3>REST API</h3><p>Node.js with a small router, input validation, rate limiting and security headers.</p></div>
+      <div class="stack-item"><span class="tip-ic"><svg class='ic' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5v14a9 3 0 0 0 18 0V5'/><path d='M3 12a9 3 0 0 0 18 0'/></svg></span><h3>Database</h3><p>SQLite with per-user data, indexed daily logs and transactional writes.</p></div>
+      <div class="stack-item"><span class="tip-ic"><svg class='ic' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/></svg></span><h3>Security</h3><p>scrypt password hashing, signed HttpOnly session cookies and CSRF protection.</p></div>
+    </div></section>
+  <p class="disclaimer span2 reveal">BodyBlueprint gives general educational wellness information, not medical advice. Talk to a doctor or qualified professional about personal health concerns.</p>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="/js/pages/about.js"></script>
+</body>
+</html>
